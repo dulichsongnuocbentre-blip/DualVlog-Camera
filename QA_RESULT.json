@@ -1,68 +1,61 @@
 {
-  "version": "0.0.3.1",
-  "version_code": 6,
-  "candidate": "Lint Hotfix RC1",
-  "baseline": "0.0.3 RC1",
-  "baseline_sha256": "9911de772299c8f76ddd9e4a7d2fc3378fba283d2ec109cb207b3a8362c0007f",
-  "last_device_accepted": "0.0.2.2 RC1 (user reported good)",
-  "prior_ci": {
-    "run_id": 47029125675,
-    "job_id": 143989338957,
-    "host_assertions": 947,
-    "assembleDebug": "PASS",
-    "lintDebug": "FAIL",
-    "lint_errors": 30,
-    "lint_warnings": 36,
-    "first_error": "BeautySheet.java:12 UnsafeOptInUsageError referencing MainActivity",
-    "artifact_upload": "SKIPPED",
-    "full_lint_report_available": false
+  "version": "0.0.3.2",
+  "version_code": 7,
+  "baseline": "0.0.3.1",
+  "baseline_sha256": "109e573ee7e34fe87b81de7cf9dab812968121b5d15ce088b85761adfc563dcb",
+  "stable_runtime_baseline": "0.0.2.2",
+  "host_tests": {
+    "VideoPolicy": 15,
+    "PreviewLayout": 337,
+    "OrientationAuthority": 259,
+    "BeautyPolicy": 336,
+    "RecordingTimestampAuthorityTest": 9020,
+    "total": 9967
   },
-  "current_host_tests": {
-    "VideoPolicy": "PASS 15 host policy assertions",
-    "PreviewLayout": "PASS 337 preview layout assertions",
-    "OrientationAuthority": "PASS 259 orientation assertions (synthetic matrices; not device data)",
-    "BeautyPolicy": "PASS 336 beauty policy assertions (synthetic geometry; not GPU runtime)"
+  "java_syntax_files": 20,
+  "xml_files": 13,
+  "yaml_parse": "PASS",
+  "shader_compile_link": {
+    "RAW": "PASS",
+    "COPY": "PASS",
+    "EFFECT": "PASS",
+    "renderer": "Mesa llvmpipe OpenGL ES 3.2"
   },
-  "host_assertions_total": 947,
-  "java_syntax_parse_files": 18,
-  "xml_parse_files": 13,
-  "workflow_yaml_parse": "PASS",
-  "lint_gate_preserved": true,
-  "only_media3_source": "app/src/main/java/com/dualvlog/diagnostics/MainActivity.java",
-  "runtime_code_diff": "annotation + version only",
   "android_build": "NOT_RUN",
   "android_lint": "NOT_RUN",
-  "apk_created": false,
-  "shader_test": "NOT_RERUN; unchanged source",
   "device_runtime": "NOT_RUN",
-  "remote_repository_modified": false,
-  "file_diff": {
-    "added": [],
-    "modified": [
+  "legacy_remux_actual_file": "NOT_RUN",
+  "visual_quality": "NOT_RUN",
+  "files": {
+    "added": [
+      "app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java",
+      "tests/RecordingTimestampAuthorityTest.java"
+    ],
+    "changed": [
       ".github/workflows/build.yml",
       "PROJECT_STATE.md",
       "QA.md",
       "QA_RESULT.json",
       "README.md",
       "app/build.gradle",
-      "app/src/main/java/com/dualvlog/diagnostics/MainActivity.java"
+      "app/src/main/java/com/dualvlog/diagnostics/BeautyGl.java",
+      "app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java",
+      "app/src/main/java/com/dualvlog/diagnostics/BeautySheet.java",
+      "app/src/main/java/com/dualvlog/diagnostics/DualPreview.java",
+      "app/src/main/java/com/dualvlog/diagnostics/MainActivity.java",
+      "app/src/main/java/com/dualvlog/diagnostics/MediaFiles.java",
+      "app/src/main/java/com/dualvlog/diagnostics/Recorder.java",
+      "app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java"
     ],
     "unchanged": [
       ".gitignore",
       "app/src/main/AndroidManifest.xml",
       "app/src/main/java/com/dualvlog/diagnostics/BeautyEncoderSurface.java",
-      "app/src/main/java/com/dualvlog/diagnostics/BeautyGl.java",
-      "app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java",
-      "app/src/main/java/com/dualvlog/diagnostics/BeautySheet.java",
       "app/src/main/java/com/dualvlog/diagnostics/CameraControls.java",
-      "app/src/main/java/com/dualvlog/diagnostics/DualPreview.java",
       "app/src/main/java/com/dualvlog/diagnostics/GuideView.java",
-      "app/src/main/java/com/dualvlog/diagnostics/MediaFiles.java",
       "app/src/main/java/com/dualvlog/diagnostics/OrientationAuthority.java",
       "app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java",
       "app/src/main/java/com/dualvlog/diagnostics/Probe.java",
-      "app/src/main/java/com/dualvlog/diagnostics/Recorder.java",
-      "app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java",
       "app/src/main/res/drawable/dv_beauty.xml",
       "app/src/main/res/drawable/dv_cancel.xml",
       "app/src/main/res/drawable/dv_flip.xml",
@@ -83,6 +76,7 @@
       "tests/PreviewLayoutTest.java",
       "tests/VideoPolicyTest.java"
     ],
-    "deleted": []
+    "deleted": [],
+    "total": 43
   }
 }

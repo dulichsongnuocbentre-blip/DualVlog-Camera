@@ -2,13 +2,14 @@ package com.dualvlog.diagnostics;
 
 /** Immutable settings and geometry; no Android dependencies. Values are UI strengths, not physical percentages. */
 final class BeautyPolicy {
-    record Settings(boolean enabled,int smooth,int light,int tone) {
-        Settings {smooth=clamp(smooth);light=clamp(light);tone=clamp(tone);}
+    record Settings(boolean enabled,int smooth,int light,int tone,int detail) {
+        Settings(boolean enabled,int smooth,int light,int tone){this(enabled,smooth,light,tone,70);}
+        Settings {smooth=clamp(smooth);light=clamp(light);tone=clamp(tone);detail=clamp(detail); }
         boolean active(){return enabled&&(smooth>0||light>0||tone>0);}
     }
     static int clamp(int n){return Math.max(0,Math.min(100,n));}
-    static final Settings OFF=new Settings(false,25,15,10);
-    static Settings preset(int i){return switch(i){case 0->OFF;case 2->new Settings(true,35,25,15);case 3->new Settings(true,20,10,15);case 4->new Settings(true,40,22,15);default->new Settings(true,25,15,10);};}
+    static final Settings OFF=new Settings(false,25,12,10,70);
+    static Settings preset(int i){return switch(i){case 0->OFF;case 2->new Settings(true,35,18,15,75);case 3->new Settings(true,20,8,10,85);case 4->new Settings(true,30,25,12,75);default->new Settings(true,25,12,10,70);};}
     record Face(float x,float y,float rx,float ry,boolean valid) {
         static final Face NONE=new Face(.5f,.5f,.1f,.1f,false);
         static final Face CENTER=new Face(.5f,.56f,.29f,.37f,true);

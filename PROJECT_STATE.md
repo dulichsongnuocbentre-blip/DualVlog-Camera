@@ -1,11 +1,7 @@
-# DualVlog project state — 0.0.3.1 RC1
-
-- Packaged: 0.0.3.1 Media3 Lint Hotfix RC1 / versionCode 6.
-- Last accepted on device: 0.0.2.2 RC1 (user reported good).
-- Baseline: 0.0.3 RC1 ZIP SHA-256 `9911de772299c8f76ddd9e4a7d2fc3378fba283d2ec109cb207b3a8362c0007f`.
-- Target: Redmi Note 14 4G / MT6789 / Android 14 / Mali-G57 MC2.
-- Build #13 compiled Java and assembled APK, but failed lint and skipped artifact upload. First reported cause: class-wide UnstableApi propagation.
-- Fix: scoped androidx.annotation.OptIn in MainActivity, version update, lint diagnostics artifact on failure. No dependency upgrades or runtime algorithm changes. No lint suppression. No new permissions/database changes.
-- Preserved: GPU Beauty, raw capture, preview/PiP, orientation, A/V normalization, export, gallery, diagnostics and previous Beauty limitations.
-- QA: 947 host assertions; Java syntax, XML/YAML checked; Android build/Lint and device tests pending. Full original Lint report not available, remaining errors possible. Remote GitHub not modified.
-- Next: upload complete source and workflow, verify CI success and test raw + Beauty on device. Only then proceed to Food Beauty.
+# DualVlog project state — 0.0.3.2 RC1
+- Target Redmi Note 14 4G, MT6789, Mali-G57 MC2, Android 14. Native Java 17, Camera2, OpenGL ES, MediaRecorder, Media3.
+- Source baseline: 0.0.3.1 Lint Hotfix RC1 (actual supplied ZIP). Stable runtime baseline: 0.0.2.2 (user confirmed). 0.0.3.1 runtime: GPU source ~29.54/29.86 FPS, two short sessions, disjoint video PTS ~75036 s vs audio 0; normalization fails; user reports white mask.
+- Candidate 0.0.3.2: session-relative PTS, start/stop barrier, Natural Beauty V2, detail slider, comparison preview, guarded old-source recovery, adaptation stability, timeline integrity checks. Existing UI, rotation, PiP, encoder/export architecture preserved; Media3 OptIn retained.
+- VersionCode 7; no dependencies added; no repository modified. APK/Lint/device testing pending.
+- Risks: MediaRecorder audio clock opaque, first-frame offset estimated by arrival; legacy recovery estimates initial sync, irreversible baked effect; skin/edge mask not semantic landmarks; GPU runtime untested; debug signing persistence not solved. No auto upshift; no EIS for Beauty. Source may be private and lost if uninstalling.
+- Next: verify fresh recording and both outputs, visual quality in varied lighting, 5-minute drift/FPS and camera front face detection. Only then Food Beauty.
