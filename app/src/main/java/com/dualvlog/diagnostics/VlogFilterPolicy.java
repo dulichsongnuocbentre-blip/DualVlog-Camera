@@ -1,30 +1,21 @@
 package com.dualvlog.diagnostics;
-/** Immutable SDR color policy; no camera, AI or Android dependencies. */
+/** Single immutable preset authority for preview and export. No Android or AI. */
 final class VlogFilterPolicy {
     static final String[] NAMES={"Gốc", "Nam tính", "Tự nhiên", "Du lịch", "Món ăn"};
-    static final int[] DEFAULTS={0,35,25,45,40};
+    static final int[] DEFAULTS={0,50,35,45,45};
     private static final String[] IDS={"original","masculine","natural","travel","food"};
-    // Maximum adjustments: contrast gain, saturation gain, black lift, red/blue warmth.
-    private static final float[][] PARAMS={{0,0,0,0},{.085f,.12f,.017f,.014f},{.025f,.07f,.028f,.008f},{.055f,.18f,.022f,.006f},{.045f,.20f,.024f,.018f}};
+    // Max midtone lift, contrast, saturation, warmth; max detail, skin smoothing.
+    private static final float[][] PARAMS={{0,0,0,0,0,0},{.24f,.14f,.24f,.018f,.38f,.16f},{.19f,.07f,.13f,.009f,.20f,.18f},{.22f,.13f,.33f,.008f,.31f,.08f},{.23f,.12f,.37f,.020f,.29f,.04f}};
     record Settings(int mode,int strength) {
         Settings {mode=mode>=0&&mode<IDS.length?mode:0;strength=mode==0?0:Math.max(0,Math.min(100,strength));}
         boolean active(){return mode!=0&&strength>0;}
-        String key(){return active()?"lite_v1:"+IDS[mode]+":"+strength:"lite_v1:original:0";}
+        String key(){return active()?"lite_v2:"+IDS[mode]+":"+strength:"lite_v2:original:0";}
         String label(){return active()?NAMES[mode]+" · "+strength+"%":"Gốc";}
     }
     static final Settings ORIGINAL=new Settings(0,0);
     static Settings preset(int mode){return mode>=0&&mode<DEFAULTS.length?new Settings(mode,DEFAULTS[mode]):ORIGINAL;}
-    static float[] matrix(Settings s){
-        float[] m=new float[16];m[0]=m[5]=m[10]=m[15]=1f;
-        if(!s.active())return m;
-        float t=s.strength()/100f;float[] p=PARAMS[s.mode()];float c=1+p[0]*t, sat=1+p[1]*t, lift=p[2]*t,warm=p[3]*t;
-        float[] luma={.2126f,.7152f,.0722f};
-        // Column-major OpenGL: saturation around luma, bounded contrast/lift and mild warmth.
-        for(int row=0;row<3;row++){
-            float gain=(1-lift)*c*(row==0?1+warm:row==2?1-warm:1);
-            for(int col=0;col<3;col++)m[col*4+row]=gain*((row==col?sat:0)+(1-sat)*luma[col]);
-            m[12+row]=lift+(1-lift)*(1-c)*.5f;
-        }
-        return m;
-    }
+    static float[] parameters(Settings s){return PARAMS[s.mode()].clone();}
+    static float strength(Settings s){return s.active()?s.strength()/100f:0f;}
+    // Radius scales with input short edge so preview and export cover similar scene areas.
+    static float[] step(int width,int height){int w=Math.max(1,width),h=Math.max(1,height);float r=Math.max(1f,Math.min(w,h)/480f);return new float[]{r/w,r/h};}
 }

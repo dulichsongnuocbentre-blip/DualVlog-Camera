@@ -1,29 +1,31 @@
 {
-  "version": "0.0.3.5",
-  "version_code": 10,
-  "runtime_baseline": "0.0.2.2",
-  "comparison_baseline": "0.0.3.4",
+  "version": "0.0.3.6",
+  "version_code": 11,
+  "baseline": "0.0.3.5",
   "host_assertions": {
-    "VideoPolicy": 15,
-    "PreviewLayout": 337,
-    "OrientationAuthority": 259,
-    "VlogFilterPolicy": 12743,
-    "total": 13354
+    "video_policy": 15,
+    "preview_layout": 337,
+    "orientation": 259,
+    "filter_and_pixel_metrics": 5695,
+    "total": 6306
   },
-  "host_result": "PASS",
-  "xml_files_parsed": 13,
-  "yaml_parsed": true,
-  "core_byte_identical_files": [
-    "Recorder.java",
-    "DualPreview.java",
-    "OrientationAuthority.java",
-    "MediaFiles.java",
-    "Probe.java",
-    "VideoPolicy.java"
-  ],
-  "android_build": "NOT_RUN",
-  "android_lint": "NOT_RUN",
-  "device_runtime": "NOT_RUN",
-  "real_image_quality": "NOT_RUN",
-  "github_modified": false
+  "java_parse_only": 19,
+  "xml_parse": 13,
+  "yaml_parse": "pass",
+  "gles_host": {
+    "renderer": "Mesa llvmpipe OpenGL ES 3.2",
+    "linked": [
+      "OES",
+      "2D"
+    ],
+    "rendered_2d_swatches": 7,
+    "identity_endpoints_spatial_detail": "pass",
+    "oes_camera_texture": "not_run"
+  },
+  "unchanged_core_files": 7,
+  "android_build": "not_run",
+  "android_lint": "not_run",
+  "device_runtime": "not_run",
+  "decoded_mp4_pixel_comparison": "not_implemented",
+  "github_update": "not_performed"
 }

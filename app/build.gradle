@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.dualvlog.diagnostics'
     compileSdk 35
-    defaultConfig { applicationId 'com.dualvlog.diagnostics'; minSdk 34; targetSdk 34; versionCode 10; versionName '0.0.3.5' }
+    defaultConfig { applicationId 'com.dualvlog.diagnostics'; minSdk 34; targetSdk 34; versionCode 11; versionName '0.0.3.6' }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildTypes { release { minifyEnabled false } }
 }
