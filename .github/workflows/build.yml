@@ -18,26 +18,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Reject leftover AI sources
+        shell: bash
+        run: |
+          while IFS= read -r f; do
+            if test -n "$f" && test -f "$f"; then
+              echo "::error::Remove old $f before building Lite release (see REMOVE_LEGACY_FILES.txt)"
+              exit 1
+            fi
+          done < REMOVE_LEGACY_FILES.txt
+          if grep -qi 'com.google.mlkit' app/build.gradle; then echo '::error::Old ML Kit dependency remains'; exit 1; fi
       - name: Host policy tests
         run: |
           mkdir -p /tmp/dv-policy-test
-          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java app/src/main/java/com/dualvlog/diagnostics/OrientationAuthority.java tests/VideoPolicyTest.java tests/PreviewLayoutTest.java tests/OrientationAuthorityTest.java app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java tests/BeautyPolicyTest.java app/src/main/java/com/dualvlog/diagnostics/BeautySample.java app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java tests/RecordingTimestampAuthorityTest.java app/src/main/java/com/dualvlog/diagnostics/FaceGeometry.java tests/FaceGeometryTest.java
+          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java app/src/main/java/com/dualvlog/diagnostics/OrientationAuthority.java tests/VideoPolicyTest.java tests/PreviewLayoutTest.java tests/OrientationAuthorityTest.java app/src/main/java/com/dualvlog/diagnostics/VlogFilterPolicy.java tests/VlogFilterPolicyTest.java
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.VideoPolicyTest
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.PreviewLayoutTest
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.OrientationAuthorityTest
-          java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.BeautyPolicyTest
-          java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.RecordingTimestampAuthorityTest
-          java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.FaceGeometryTest
+          java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.VlogFilterPolicyTest
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: DualVlog-0.0.3.4-debug
+          name: DualVlog-0.0.3.5-debug
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Upload Lint diagnostics on failure
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
-          name: DualVlog-0.0.3.4-lint-report
+          name: DualVlog-0.0.3.5-lint-report
           if-no-files-found: warn
           path: |
             app/build/reports/lint-results-debug.*
