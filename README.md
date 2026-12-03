@@ -1,6 +1,8 @@
-# DualVlog Camera 0.0.3 — Redmi Note 14 Edition
+# DualVlog Camera 0.0.3.1 — Redmi Note 14 Edition
 
 Unified Real-time GPU Face Beauty Engine, Natural Skin Enhancement, Shared Preview & Recording Effect Authority, Adaptive Performance & Premium Minimal Beauty Workspace — RC1
+
+**Hotfix RC1:** sửa Media3 OptIn của bản 0.0.3 RC1 (build #13); versionCode 6, versionName 0.0.3.1. Không bỏ qua lint, không thay đổi thuật toán camera/Beauty/xuất video.
 
 **Status:** source candidate, not an APK. Baseline 0.0.2.2 RC1 was reported working by the user; this release is not yet accepted on Android. Target Xiaomi 24117RN76O / MT6789 / Android 14 / Mali-G57 MC2.
 
@@ -13,9 +15,9 @@ Unified Real-time GPU Face Beauty Engine, Natural Skin Enhancement, Shared Previ
 - Nếu GPU không hỗ trợ ghi hoặc xảy ra lỗi, thông báo lỗi; tắt làm đẹp để thử đường quay gốc. Không ngầm ghi video gốc khi người dùng yêu cầu làm đẹp. Nếu có tệp nguồn chưa hoàn thành, không xóa tệp có dữ liệu; phiên lỗi GPU không tự động xuất. Thiết bị cần kiểm tra EGL recordable config, timestamps, phương hướng và FPS thực tế.
 
 ## Biên dịch (GitHub Actions)
-1. Giải nén ZIP, tải các tệp/thư mục trong `DualVlog-0.0.3` vào gốc repository hiện tại, gồm `app`, `tests` và các tệp cấu hình, README/QA.
+1. Giải nén ZIP, tải các tệp/thư mục trong `DualVlog-0.0.3.1` vào gốc repository hiện tại, gồm `app`, `tests` và các tệp cấu hình, README/QA.
 2. Cập nhật `.github/workflows/build.yml` theo tệp trong ZIP; không tải ZIP nguyên vào repository. Đảm bảo workflow đã cập nhật và commit cuối chứa tất cả tệp.
-3. Actions → Build diagnostic APK; push tự kích hoạt build. Khi thành công tải artifact `DualVlog-0.0.3-debug` rồi giải nén `app-debug.apk`. Workflow chạy bốn host tests, assembleDebug và lintDebug. Chưa chạy Android build trong môi trường soạn thảo.
+3. Actions → Build diagnostic APK; push tự kích hoạt build. Khi thành công tải artifact `DualVlog-0.0.3.1-debug` rồi giải nén `app-debug.apk`. Workflow chạy bốn host tests, assembleDebug và lintDebug. Bản 0.0.3.1 chưa chạy Android build/Lint. Nếu thất bại, xem artifact lint-report nếu đã tạo được báo cáo.
 4. Nếu Android không cho cập nhật do khóa debug khác nhau, sao lưu dữ liệu trước khi gỡ bản cũ. Khóa ký cố định chưa triển khai. Gỡ app có thể mất video riêng. Không đưa khóa ký lên repository công khai.
 
 ## Nghiệm thu trên Redmi Note 14
