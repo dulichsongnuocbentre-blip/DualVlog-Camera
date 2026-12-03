@@ -1,2 +1,7 @@
-# QA 0.0.3.4 RC1
-Executed host tests: VideoPolicy 15; PreviewLayout 337; OrientationAuthority 259; BeautyPolicy 469; RecordingTimestampAuthority 9020 (9000 synthetic frame checks); FaceGeometry 7231 (normalized upright coordinate grid, freshness and color packing). Total 17331 assertions. Java syntax parsed with JavacTask, 24 files; no Android or ML Kit type checking. GLES 3.2 Mesa llvmpipe compiled/linked RAW, COPY, EFFECT. Synthetic shader sampler2D substitution tests: 4 skin patches, zero strength/no face bypass, bounded gain/background; one eye protection test. Not actual camera samples or Mali. XML/YAML/JSON structural parsing and baseline comparison performed. APK build, dependency resolution, Android Lint, merged manifest, face model inference, device runtime, long recording, real beauty and audio/video sync remain untested. Readback stalls, small faces, contour latency and debug key compatibility are risks. No GitHub changes made.
+# QA 0.0.3.5 RC1
+- Host Java --release 17: VideoPolicy 15, PreviewLayout 337, OrientationAuthority 259, VlogFilterPolicy 12743. Tổng 13354 assertions PASS. Các kiểm thử màu RGB là tổng hợp, không có ảnh người thật.
+- XML: 13 tệp phân tích được. YAML: workflow phân tích được. JSON: kiểm tra khi đóng gói.
+- Đối chiếu byte: Recorder.java, DualPreview.java, OrientationAuthority.java, MediaFiles.java, Probe.java, VideoPolicy.java giống 0.0.2.2.
+- Kiểm tra Android Gradle build, lint, GPU Media3, camera trước/sau, âm thanh và xuất kép thực tế: CHƯA CHẠY.
+- Không có benchmark FPS, ảnh trước/sau hay xác nhận phần cứng cho 0.0.3.5.
+- Kiểm tra các nguồn đã ghi Beauty trước đây: không chồng hiệu ứng theo cờ báo cáo; không có công cụ cứu MP4 timestamp cũ trong bản Lite.

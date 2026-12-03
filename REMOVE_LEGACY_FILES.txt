@@ -1,0 +1,12 @@
+app/src/main/java/com/dualvlog/diagnostics/BeautyEncoderSurface.java
+app/src/main/java/com/dualvlog/diagnostics/BeautyGl.java
+app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java
+app/src/main/java/com/dualvlog/diagnostics/BeautySample.java
+app/src/main/java/com/dualvlog/diagnostics/BeautySheet.java
+app/src/main/java/com/dualvlog/diagnostics/FaceGeometry.java
+app/src/main/java/com/dualvlog/diagnostics/OfflineFaceAnalyzer.java
+app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java
+app/src/main/res/drawable/dv_beauty.xml
+tests/BeautyPolicyTest.java
+tests/FaceGeometryTest.java
+tests/RecordingTimestampAuthorityTest.java
