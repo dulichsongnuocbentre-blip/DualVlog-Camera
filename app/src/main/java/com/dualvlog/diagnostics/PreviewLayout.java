@@ -19,10 +19,11 @@ final class PreviewLayout {
     static Box within(Box b,float aspect){Box f=fit(b.w,b.h,aspect);return new Box(b.x+f.x,b.y+f.y,f.w,f.h);}
     static int swap(int mode){return mode==PORTRAIT?LANDSCAPE:PORTRAIT;}
     /** UV coordinates in original buffer for an upright center crop. Vertices BL, BR, TL, TR. */
-    static float[] uv(float sourceAspect,float targetAspect,int clockwise){
+    static float[] uv(float sourceAspect,float targetAspect,int clockwise){return uv(sourceAspect,targetAspect,clockwise,false);}
+    static float[] uv(float sourceAspect,float targetAspect,int clockwise,boolean mirror){
         float sx=Math.min(1,targetAspect/sourceAspect),sy=Math.min(1,sourceAspect/targetAspect);
         float[] result=new float[8];
-        for(int i=0;i<4;i++){float x=.5f+((i%2)-.5f)*sx,y=.5f+((i/2)-.5f)*sy;float u=x,v=y;
+        for(int i=0;i<4;i++){float x=.5f+((i%2)-.5f)*sx,y=.5f+((i/2)-.5f)*sy;if(mirror)x=1-x;float u=x,v=y;
             switch(clockwise){case 90:u=1-y;v=x;break;case 180:u=1-x;v=1-y;break;case 270:u=y;v=1-x;break;default:break;}
             result[i*2]=u;result[i*2+1]=v;
         }return result;

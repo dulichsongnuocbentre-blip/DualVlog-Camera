@@ -1,33 +1,24 @@
-# DualVlog Camera 0.0.2.1 RC1 — Redmi Note 14 Edition
+# DualVlog Camera 0.0.2.2 RC1 — Redmi Note 14 Edition
 
-Unified Camera Workspace, Dual Preview Picture-in-Picture, Instant Aspect Switching, Minimal Mobile UI, Media Gallery & Copyable Diagnostics — Performance First RC1.
+Unified Camera Orientation Authority, GPU Texture Transform Correction, Dual Preview & Export Visual Parity, Premium Minimal Icon Workspace, Adaptive Control Hierarchy — Performance First RC1
 
-**Trạng thái:** source candidate; chưa build Android APK/Lint, chưa chạy trên điện thoại. Baseline 0.0.2 RC1 được người dùng xác nhận quay mượt, âm thanh rõ và nhận đủ hai video đúng tỷ lệ; không có số đo chi tiết 0.0.2 được cung cấp.
+Source candidate, not an APK. Android 14 / MT6789 / portrait-locked app. Baseline 0.0.2.1 RC1; 0.0.2 capture/export was accepted by user. 0.0.2.1 device screenshot showed a sideways rear preview.
 
-## Sử dụng
-- Mặc định camera trước, Auto 30 FPS mục tiêu, chống rung tùy cấu hình đã lưu. 9:16 lớn, 16:9 ở góc trái. Nút `9:16 ↔`/`16:9 ↔` hoặc chạm ảnh nhỏ để hoán đổi. `Ẩn ô phụ`/`Hiện ô phụ`; `Khung kép` bật/tắt hai đường crop trên toàn nguồn. Nhớ bố cục và ô phụ qua lần mở sau. Đây là PIP nội bộ màn hình camera, không phải Android system PIP.
-- Nút đỏ quay/dừng/hủy xuất; không mở thêm camera khi đổi khung. Đổi camera giữa các clip, không đổi camera trong khi ghi. Khi đang ghi chỉ giữ các điều khiển bố cục và dừng; các nút cài đặt, thư viện, đổi camera bị vô hiệu hóa. FPS hiển thị lúc ghi là đo camera, không phải FPS file xuất.
-- Dừng quay: tự xuất nếu bật cài đặt Auto Export. Từng video hợp lệ được ghi vào Movies/DualVlog. Nếu encoder không cho đúng Full HD, dùng HD đúng tỷ lệ. Không tạo thêm khung hình giả. Nguồn được giữ trong bộ nhớ riêng.
-- Thư viện: kết quả xuất gần nhất, xem/chia sẻ từng file, video nguồn, xuất lại. Nếu đúng phiên nguồn và cùng cấu hình tăng sáng có 1/2 đầu ra, chỉ thử lại tỷ lệ còn thiếu. Lịch sử tối đa 24 video cũ do app sở hữu; nếu không đọc được, mở Thư viện hệ thống. Ảnh thu nhỏ kích thước nhỏ được tải trên executor riêng, không xếp hàng vào worker camera.
-- Cài đặt > Chẩn đoán kỹ thuật > Sao chép báo cáo lần quay gần nhất. Có nút sao chép JSON đầy đủ và lưu tệp JSON. Các lần xuất mới được liên kết với tên nguồn, kết quả xuất cũ không có session ID chỉ có thể nhận diện theo dữ liệu legacy. Báo cáo đầy đủ giữ tối đa 20 sự kiện.
-- Không có Face/Food Beauty hoặc nút hiệu ứng giả; sẽ làm ở phiên bản tiếp theo. Tăng sáng khi xuất là thử nghiệm cũ, không phải beauty realtime.
+## Changes
+- Direct Camera2 SurfaceTexture supplies a native transform. Classify axis swap before applying residual sensor quarter-turn, preserve texture crop/translation and GL flip. Front reflection correction uses determinant sign to target the existing non-mirrored recorded output. This is a target-device heuristic for 90/270-degree sensors, not universal HAL orientation calibration. A runtime check with readable text is mandatory.
+- Center-crop using upright aspect ratio shared by both GL viewports; same crop policy as existing Media3 Presentation. No recorder, A/V normalization or encoder change. EIS and driver-specific field-of-view differences may remain.
+- Replace seven large text/record controls with shared native ImageButton/vector resources, 48–52dp auxiliary targets, 76dp record control. Selected layout uses mint, record red. Long-press tooltips and accessibility descriptions. No placeholder beauty/flash buttons.
+- Compact header, single quality label, compact status, thinner guides. Existing gallery and diagnostics retained; latest report includes actual observed matrix, residual rotation, mirror decision. No extra camera, bitmap readback, dependencies, or network permissions.
 
-## Cập nhật GitHub (không cần Android Studio)
-1. Giải nén ZIP, mở **nội dung bên trong** `DualVlog-0.0.2.1`. Tải thư mục `app`, `tests`, README.md, QA.md, QA_RESULT.json, PROJECT_STATE.md, các tệp gradle ở root lên nhánh `main` của repo DualVlog-Camera. Không upload nguyên ZIP. Không có file runtime nào cần xóa so với 0.0.2.
-2. Chép toàn bộ `.github/workflows/build.yml` mới vào đúng file trên GitHub (cập nhật cuối để các test mới đã có). Workflow vẫn mang tên Build diagnostic APK, Java 17, Gradle 8.9, SDK 35, ubuntu-24.04. Mỗi push kích hoạt build. Nếu build đầu chạy với workflow cũ trước khi đổi YAML, kiểm tra lần chạy sau commit workflow mới.
-3. Actions > Build diagnostic APK > lần chạy mới nhất > Artifacts > `DualVlog-0.0.2.1-debug`. Giải nén ZIP artifact để lấy app-debug.apk. Nếu lỗi, mở log bước thất bại. Bản này chưa build thật.
-4. Cài APK lên Redmi Note 14. applicationId cũ, versionCode 3. Debug key trên runner có thể thay đổi. Nếu Android từ chối cập nhật vì khác chữ ký, không gỡ bản cũ khi còn nguồn riêng cần giữ. Xuất/lưu các video cần giữ và báo cáo trước, kiểm tra chúng phát được trong thư viện hệ thống; dữ liệu riêng như nguồn chưa xuất sẽ mất khi gỡ. Chưa có cơ chế ký cố định hoặc sao lưu nguồn riêng ra ngoài.
+## GitHub build
+1. Extract this ZIP. Upload the contents (not enclosing folder) to the existing main branch, especially app, tests and root documentation/configuration. Update `.github/workflows/build.yml` with the included file. Both uploads trigger builds; final successful run must contain all changes. No need for a new repository.
+2. Actions → Build diagnostic APK → most recent run for final commit. Workflow runs host tests, assembleDebug and lintDebug, then publishes artifact `DualVlog-0.0.2.2-debug`.
+3. Extract downloaded artifact ZIP, install `app-debug.apk`. Same application ID, versionCode 4. Debug signing key may differ between GitHub runners; do not uninstall old app until you have saved necessary data. APK update signing not solved in this release.
 
-## Kiến trúc
-Camera2/MediaRecorder vẫn nhận cùng một surface preview 1280x960 tối đa và một recorder surface khi ghi. Thay TextureView bằng GLSurfaceView + SurfaceTexture external OES, shader OpenGL ES 2 tương thích GPU Mali-G57. Cùng texture được draw vào 1 hoặc 2 viewport; không đọc bitmap frame, không tạo camera session mới khi đổi layout. Khung nhỏ vẽ theo frame đến (không có giới hạn 15 FPS riêng ở RC1). Yêu cầu màn hình 60 Hz (hệ điều hành có thể không chấp nhận). Guide labels chỉ vẽ lại khi geometry đổi. Cắt giữa giữ nguyên chính sách xuất; cần kiểm tra hướng/flip/FOV thực tế với SurfaceTexture transform, front/back, EIS. Preview và recorder vẫn là hai output của cùng một camera như baseline, không đảm bảo giống hệt FOV nếu HAL dùng crop khác.
+## Runtime acceptance
+- Hold phone upright, EIS off, Auto; test back then front with a sheet containing TOP / LEFT / RIGHT and asymmetric markings. Check upright text and no mirror in 9:16, 16:9, PiP and guides. Then record and compare output with preview framing. Check 9:16 and 16:9 actual resolutions, no stretch or overlay, audio sync, playback.
+- Switch main/mini and hide/show while recording; ensure recording doesn't restart. Compare FPS and thermal state with 0.0.2 in similar light/profile; 15–30s first, then 5min only after passing.
+- Settings → Chẩn đoán kỹ thuật → Sao chép báo cáo lần quay gần nhất. Report includes `preview_transform_at_stop` and `preview_transform_now`; no frame image is sent. If issue persists, send screenshot plus latest JSON from each camera.
+- No fallback to TextureView included; if GPU/visual acceptance fails, return to accepted 0.0.2 (backup data first) and use reports for next hotfix.
 
-Recorder.java, MediaFiles.java, Probe.java, VideoPolicy.java, AndroidManifest.xml, dependencies không đổi byte so với baseline. MainActivity sửa UI, lifecycle preview, danh sách video, báo cáo và điều phối retry/late publish; chính sách A/V normalize, Transformer crop/encoder, FHD -> HD, MediaStore publish không đổi. Không DB hay mạng. Không can thiệp Repo từ phiên này.
-
-## Nghiệm thu bắt buộc trên máy
-- Cài bản mới, mở camera trước và sau. Quay thử vật có chữ để kiểm tra hướng, mirror, so sánh preview với cả hai đầu ra. Chạm ô nhỏ, đổi bố cục 10 lần trong khi ghi; ẩn/hiện; không ngắt thời lượng hay audio. Kiểm tra dọc, ngang, khung kép, quay lại app nhớ layout.
-- Cùng ánh sáng, nguồn và EIS như 0.0.2: đo FPS file, nhiệt độ, A/V và thời gian xuất trước/sau. Mục tiêu >=29 FPS và <=1% estimated missing, không suy giảm đáng kể so với 0.0.2. 5 phút chỉ sau bài ngắn ổn định. Không dùng chỉ số host để coi là runtime PASS.
-- Kiểm tra gallery, quay lại camera, share, khóa màn hình, quyền bị từ chối, hủy export, thiếu dung lượng, xuất lại còn thiếu, copy báo cáo, mở lại app, giữ file nguồn, video cũ. Nếu lỗi GL hoặc FPS giảm, gửi JSON và ảnh màn hình; không xóa dữ liệu cũ.
-- Phiên bản 0.0.3 Face Beauty chỉ sau khi nghiệm thu bản này.
-
-## Host tests
-Workflow chạy `VideoPolicyTest` (15) và `PreviewLayoutTest` (337) bằng javac 17 trước Android build. Xem QA.md và QA_RESULT.json.
+No beauty processing, camera change mid-recording, or new audio processing in this release. No Android build/lint/device test performed locally; GitHub repo not changed.
