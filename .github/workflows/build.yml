@@ -21,7 +21,7 @@ jobs:
       - name: Host policy tests
         run: |
           mkdir -p /tmp/dv-policy-test
-          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java app/src/main/java/com/dualvlog/diagnostics/OrientationAuthority.java tests/VideoPolicyTest.java tests/PreviewLayoutTest.java tests/OrientationAuthorityTest.java app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java tests/BeautyPolicyTest.java app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java tests/RecordingTimestampAuthorityTest.java
+          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java app/src/main/java/com/dualvlog/diagnostics/OrientationAuthority.java tests/VideoPolicyTest.java tests/PreviewLayoutTest.java tests/OrientationAuthorityTest.java app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java tests/BeautyPolicyTest.java app/src/main/java/com/dualvlog/diagnostics/BeautySample.java app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java tests/RecordingTimestampAuthorityTest.java
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.VideoPolicyTest
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.PreviewLayoutTest
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.OrientationAuthorityTest
@@ -30,13 +30,13 @@ jobs:
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: DualVlog-0.0.3.2-debug
+          name: DualVlog-0.0.3.3-debug
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Upload Lint diagnostics on failure
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
-          name: DualVlog-0.0.3.2-lint-report
+          name: DualVlog-0.0.3.3-lint-report
           if-no-files-found: warn
           path: |
             app/build/reports/lint-results-debug.*
