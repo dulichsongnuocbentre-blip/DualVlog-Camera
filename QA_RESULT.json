@@ -1,1 +1,10 @@
-{"version":"0.0.2","status":"source_candidate","baseline":"0.0.1","host_policy_assertions":{"status":"PASS","count":15},"java_parse":{"status":"PASS","application_files":6,"typecheck":false},"xml_parse":{"status":"PASS","files":3},"yaml_parse":{"status":"PASS"},"android_build":"NOT_RUN","lint":"NOT_RUN","apk":"NOT_BUILT","device_runtime":"NOT_RUN","remote_repository_modified":false}
+{
+  "version": "0.0.2.1", "version_code": 3, "candidate": "RC1", "baseline": "0.0.2 RC1",
+  "baseline_sha256": "395bd7e1c2c19564370b7bc96311f6db77b827f12df1522465ac4b59cea4b427",
+  "baseline_device_acceptance": "user_reported_smooth_audio_and_two_correct_ratios",
+  "host_video_policy_assertions_pass": 15, "host_preview_layout_assertions_pass": 337,
+  "java_syntax_parse_files": 10, "xml_parse_files": 3, "workflow_parse": "PASS",
+  "android_build": "NOT_RUN", "android_lint": "NOT_RUN", "apk_created": false,
+  "redmi_note_14_runtime": "NOT_RUN", "gpu_performance": "NOT_RUN", "preview_output_parity": "NOT_RUN",
+  "remote_repository_modified": false
+}

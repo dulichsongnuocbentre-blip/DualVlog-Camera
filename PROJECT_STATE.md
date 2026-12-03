@@ -1,9 +1,8 @@
 # DUALVLOG PROJECT STATE
-- Candidate 0.0.2 RC1, source ZIP; chưa có APK build từ bản này.
-- Last device-confirmed installed: 0.0.1 RC1 (người dùng gửi ảnh và JSON).
-- Target Redmi Note 14 4G, Android 14, MT6789, arm64. Repo người dùng: DualVlog-Camera; không sửa remote từ phiên này.
-- Baseline: 0.0.1 source, SHA256 b96af74961b43b387299f41c58ca3566568ff321eaedf1c0c34edfef5d2e1e2b. Workflow dùng bản fix SDK v4.0.3 từ hội thoại.
-- Findings 0.0.1: 18.81 FPS source 2560x1920 EIS on, start/end A/V offsets, 1088 aligned output rejection, hardware export confirmed.
-- 0.0.2: preview Camera2 TextureView, dual overlay, adaptive next-capture profile, stop ordering/overlap trim, exact-dimension check, HD fallback, auto sequential independent publish, latest output/source viewing, report capture.
-- Host QA: 15 assertions PASS; Java syntax/XML/YAML PASS. Android build/runtime unverified. See QA.md.
-- Next: run GitHub Actions; install if signing compatible; collect front/back runtime reports; verify 30 FPS, exact dimensions and A/V. Then Face/Food Beauty.
+- Candidate: 0.0.2.1 RC1 source package; versionCode 3, same applicationId `com.dualvlog.diagnostics`.
+- Last device-confirmed release: 0.0.2 RC1 (user confirms smooth recording, clear sound, two valid ratios). No numeric QA report for 0.0.2 supplied.
+- Target: Redmi Note 14 4G / MT6789, Mali-G57 MC2, Android 14 API 34, 6 GB RAM. GitHub repo DualVlog-Camera; no changes made remotely in this turn.
+- Baseline archive SHA-256 395bd7e1c2c19564370b7bc96311f6db77b827f12df1522465ac4b59cea4b427.
+- Preserve 0.0.2 Recorder and MediaFiles/Probe/VideoPolicy; change preview from TextureView to one OES texture, two viewports, compact native UI, mini left, instant swap, remembered layout, gallery thumbs/history, scoped diagnostics, partial retry. No Face/Food Beauty yet. Camera worker/encoder pipeline stays baseline; MainActivity session lifecycle changed for GL.
+- Host QA 352 assertions PASS, syntax/XML/YAML PASS. No Android build or runtime. Preview rotation/FOV and performance acceptance pending. Debug signing remains open. No deleted runtime files or database migrations. See QA.md and README.md.
+- Next: upload source + workflow; Actions build; test actual capture, output and UI against 0.0.2 baseline; copy recent session report. Only then 0.0.3 real-time Face Beauty and 0.0.4 Food Beauty.
