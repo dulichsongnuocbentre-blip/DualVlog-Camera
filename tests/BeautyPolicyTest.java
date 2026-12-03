@@ -15,6 +15,13 @@ public final class BeautyPolicyTest {
         check(!BeautyPolicy.face(.1f,.2f,0,.4f,90).valid());check(!BeautyPolicy.face(Float.NaN,.2f,.2f,.4f,90).valid());
         check(BeautyPolicy.blend(BeautyPolicy.Face.NONE,front).equals(front));check(!BeautyPolicy.blend(front,BeautyPolicy.Face.NONE).valid());check(near(BeautyPolicy.blend(front,rear).x(),.48f));
         check(BeautyPolicy.lowerQuality(2,30)==2);check(BeautyPolicy.lowerQuality(2,26)==1);check(BeautyPolicy.lowerQuality(1,20)==1);check(BeautyPolicy.lowerQuality(2,0)==2);
+        float[] rearM={0,-1,0,0,-1,0,0,0,0,0,1,0,1,1,0,1},frontM={0,-1,0,0,1,0,0,0,0,0,1,0,0,1,0,1};
+        for(boolean isFront:new boolean[]{false,true})for(float x:new float[]{.1f,.3f,.5f,.7f})for(float y:new float[]{.1f,.3f,.5f,.7f}){
+            float[] mat=isFront?frontM:rearM;int sensor=isFront?270:90;float[] full=OrientationAuthority.uv(.75f,.75f,OrientationAuthority.residualRotation(sensor,mat),OrientationAuthority.undoMirror(isFront,mat));
+            var rawFace=BeautyPolicy.rawFace(x,y,.15f,.2f);var mapped=BeautyPolicy.mapRaw(rawFace,full,mat);check(mapped.valid());float[] uv=uvAt(full,mapped.x(),mapped.y());check(near(mat[0]*uv[0]+mat[4]*uv[1]+mat[12],rawFace.x()));check(near(mat[1]*uv[0]+mat[5]*uv[1]+mat[13],rawFace.y()));check(BeautyPolicy.radiusPx(mapped,1440,1920)>=2.5f&&BeautyPolicy.radiusPx(mapped,1440,1920)<=8f);
+        }
+        check(!BeautyPolicy.mapRaw(BeautyPolicy.Face.NONE,PreviewLayout.uv(1,1,0),rearM).valid());
+        java.nio.ByteBuffer a=java.nio.ByteBuffer.allocate(16),b=java.nio.ByteBuffer.allocate(16);for(int i=0;i<4;i++){a.put(new byte[]{(byte)160,120,90,(byte)255});b.put(new byte[]{(byte)170,(byte)130,100,(byte)255});}var sample=BeautySample.measure(a,b,2,new BeautyPolicy.Face(.5f,.5f,1,1,true));check(sample.skinPixels()==4);check(Math.abs(sample.meanSkinLumaDelta()-10)<.001);check(sample.meanPixelDelta()==10);check(sample.highlightClippingRatio()==0);
         System.out.println("PASS "+n+" beauty policy assertions (synthetic geometry; not GPU runtime)");
     }
 }

@@ -1,13 +1,13 @@
 package com.dualvlog.diagnostics;
-/** Session-relative video PTS. Camera deltas are preserved; clock epochs never mixed. */
+/** Encoder input uses monotonic system epoch; MP4 timeline is verified separately. */
 final class RecordingTimestampAuthority {
     private long startNs, firstSensor=-1, firstOffset, lastSensor=-1, lastPts=-1;
     void start(long recorderStartedNs){startNs=recorderStartedNs;firstSensor=lastSensor=lastPts=-1;firstOffset=0;}
     long map(long sensorNs,long observedNs){
         if(sensorNs<=0||sensorNs<=lastSensor||observedNs<startNs)return -1;
         if(firstSensor<0){firstSensor=sensorNs;firstOffset=observedNs-startNs;}
-        long pts=firstOffset+(sensorNs-firstSensor);
-        if(pts<=lastPts||pts<0)return -1;
+        long pts=startNs+firstOffset+(sensorNs-firstSensor);
+        if(pts<=lastPts||pts<startNs)return -1;
         lastSensor=sensorNs;lastPts=pts;return pts;
     }
     long firstOffsetNs(){return firstOffset;}

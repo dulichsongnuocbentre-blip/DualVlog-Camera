@@ -1,7 +1,7 @@
-# DualVlog project state — 0.0.3.2 RC1
-- Target Redmi Note 14 4G, MT6789, Mali-G57 MC2, Android 14. Native Java 17, Camera2, OpenGL ES, MediaRecorder, Media3.
-- Source baseline: 0.0.3.1 Lint Hotfix RC1 (actual supplied ZIP). Stable runtime baseline: 0.0.2.2 (user confirmed). 0.0.3.1 runtime: GPU source ~29.54/29.86 FPS, two short sessions, disjoint video PTS ~75036 s vs audio 0; normalization fails; user reports white mask.
-- Candidate 0.0.3.2: session-relative PTS, start/stop barrier, Natural Beauty V2, detail slider, comparison preview, guarded old-source recovery, adaptation stability, timeline integrity checks. Existing UI, rotation, PiP, encoder/export architecture preserved; Media3 OptIn retained.
-- VersionCode 7; no dependencies added; no repository modified. APK/Lint/device testing pending.
-- Risks: MediaRecorder audio clock opaque, first-frame offset estimated by arrival; legacy recovery estimates initial sync, irreversible baked effect; skin/edge mask not semantic landmarks; GPU runtime untested; debug signing persistence not solved. No auto upshift; no EIS for Beauty. Source may be private and lost if uninstalling.
-- Next: verify fresh recording and both outputs, visual quality in varied lighting, 5-minute drift/FPS and camera front face detection. Only then Food Beauty.
+# DualVlog project state — 0.0.3.3 RC1
+- Target Redmi Note 14 4G, MT6789, Mali-G57 MC2, Android 14. Java 17, Camera2, OpenGL ES, MediaRecorder, Media3 1.5.1. VersionCode 8. Source baseline 0.0.3.2 actual supplied ZIP; last user-confirmed stable 0.0.2.2.
+- Runtime evidence: 0.0.3.1 produced video timestamps ~75036s against audio 0, whitened face. 0.0.3.2 relative EGL timestamps start ~11ms, 233 submitted frames 29.92fps, stop failed; user reports ineffective beauty both cameras.
+- Candidate: monotonic system epoch anchored to first submitted frame, preserve sensor deltas; separate MP4 integrity, guarded legacy remux, inspect retained file even after stop failure, recorder metrics. No guarantee MediaRecorder vendor behavior is corrected; if repeated stop failures, evaluate explicit MediaCodec + AudioRecord + MediaMuxer.
+- V3: adaptive 2.5–8px taps, stronger but bounded smoothing/luma/color, automated detail protection, inverse affine face mapping using exact sampling matrix, original preview fix, three UI sliders, optional 64x64 before/after preview sample. No landmark model; single largest detected face, no effect if no valid face. No new libraries.
+- QA: 10100 Java assertions, Java syntax parse, XML/YAML, three GLES program links, synthetic 2D-sampler skin patch tests. No APK, Android Lint, physical device or real MP4 recovery tested. See QA.md. No repository write.
+- Upgrade may require same debug signing key; do not uninstall before protecting private video. Adaptive downshift unchanged except stop failure excluded. No EIS in Beauty. Next verify both cameras, short A/V/export, then 5-minute drift and thermal test before Food Beauty.
