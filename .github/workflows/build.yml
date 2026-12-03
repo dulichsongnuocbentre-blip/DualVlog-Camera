@@ -7,7 +7,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-
     steps:
       - uses: actions/checkout@v4
 
@@ -18,7 +17,7 @@ jobs:
 
       - uses: android-actions/setup-android@v4.0.3
         with:
-          packages: 'platform-tools'
+          packages: platform-tools
 
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
@@ -26,9 +25,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Host policy tests
+        run: |
+          mkdir -p /tmp/dv-policy-test
+          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java tests/VideoPolicyTest.java
+          java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.VideoPolicyTest
+
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DualVlog-0.0.1-debug
+          name: DualVlog-0.0.2-debug
           path: app/build/outputs/apk/debug/app-debug.apk
