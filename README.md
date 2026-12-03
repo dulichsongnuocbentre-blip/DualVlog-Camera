@@ -1,24 +1,16 @@
-# DualVlog Camera 0.0.3.3 — Performance First RC1
-Unified MediaRecorder Clock Compatibility, Recording & MP4 Finalization Integrity, Natural Beauty Engine V3, Adaptive Skin Smoothing, Healthy Tone & Facial Detail Preservation, Dual-camera Beauty Effectiveness, GPU Performance & Dual Export Recovery.
+# DualVlog Camera 0.0.3.4 — Natural Beauty V4 RC1
 
-Source candidate based on supplied 0.0.3.2 ZIP. Java 17 / Android 14 / compileSdk 35 / versionCode 8. No new dependencies. Stable runtime baseline 0.0.2.2.
+Target: Redmi Note 14 4G / Android 14 / MT6789 / Mali-G57. Full source package, Java 17, Gradle 8.9, Android SDK 35. No APK included.
 
-## Cài đặt
-1. Giải nén, tải nội dung trong DualVlog-0.0.3.3 lên GitHub, giữ app/tests ở root. Thay `.github/workflows/build.yml` bằng bản đi kèm; thư mục ẩn có thể không được tải tự động.
-2. Commit; Actions chạy host tests, assembleDebug và lintDebug. Artifact `DualVlog-0.0.3.3-debug`; nếu lỗi Lint, lấy `DualVlog-0.0.3.3-lint-report`. Không tắt Lint.
-3. Cài app-debug.apk. Không gỡ bản cũ nếu cần giữ video private. Debug signing chưa cố định; không đảm bảo cài đè khác chữ ký. Không có công cụ sao lưu private của APK cũ.
+## Build
+Upload contents of this folder to the existing GitHub repository, including `.github/workflows/build.yml` (replace the old workflow). GitHub Actions runs host assertions, assembleDebug and lintDebug; APK artifact `DualVlog-0.0.3.4-debug` on success. The first build fetches bundled ML Kit face-detection 16.1.7 from Google Maven. Model bundled in APK, no runtime download intended. The manifest continues to remove INTERNET permission; merged manifest and offline runtime are not verified here. Debug signing keys may differ; do not uninstall if private recordings must be retained.
 
-## Kiểm thử Beauty
-- Nâng cấp reset Beauty về tắt và preset mới 30/25/20; bật Tự nhiên, thử camera trước/sau với mặt ở giữa và lệch hai bên. Các preset Gốc, Tự nhiên, Vlog (50/40/30), Ngoài trời (35/15/25), Thiếu sáng (40/60/35). Ba thanh; giữ chi tiết tự động. So sánh xem gốc/làm đẹp không tắt luồng camera; đóng sheet trả về Beauty. Thiết lập giữ cố định khi ghi.
-- Tăng từng thanh 0→100 rồi so sánh. Không có mặt hợp lệ thì giữ gốc. Chưa có landmark AI; bảo vệ chi tiết theo màu/biên, không đảm bảo mọi bộ phận.
-- Chọn Đo hiệu ứng (chẩn đoán), giữ mặt trong khung 3 giây rồi quay; mẫu 64x64 chỉ đo preview, không giữ ảnh, không đo liên tục trong ghi hình. Báo cáo có face mapping, smoothing radius, delta RGB/luma và tỷ lệ clipping ước tính. Không đổi thiết lập sau đo nếu muốn gửi kết quả tương ứng.
+## Changes
+- AI analyzes the same upright unmirrored camera texture used by Beauty, avoiding another Camera2 output surface. GPU downsamples to long edge 480 (360x480 for 4:3); a bounded glReadPixels feeds one asynchronous bitmap task. No images saved. Target dispatch 5 Hz preview, 4 Hz recording, ~2.2 Hz in reduced quality; actual inference throughput may be lower.
+- Bundled ML Kit FAST contour mode, one prominent face. Contours provide face bounding ellipse and eye/brow, lip, nose regions; not a full polygon mask, not separate ML landmark mode, not identity recognition. Temporal smoothing and short hold, expires after 800 ms; no effect without valid AI result. Camera2 face output retained as diagnostic only. No AI detection when Beauty disabled. Detector closed on disposal; in-flight task allowed to finish and stale results discarded.
+- V4 adaptive sampling up to ~11.6 px, 2 or 6 neighbor samples, soft skin mask, eye/brow and lip protection, reduced nose smoothing, bounded luma and tone. No face returns original image. No direct whitening blend. Original comparison remains preview-only and does not suspend detection. Three sliders/presets preserved; migrated Beauty settings reset once to safe defaults, initially off. New AI status in existing profile line.
+- Recorder, timestamp, encoder EGL, MediaFiles, Probe, orientation, crop and export logic preserved from 0.0.3.3. No EIS on Beauty. AI changes GL workload, so performance and recording require regression testing.
+- Diagnostics: AI detector/source, lifetime submitted/completed/error counts, last latency/error, contour point count, feature protection flag; mapped face and sample comparison retained. Sample skin coverage is approximate, not exact mask coverage.
 
-## Ghi hình & xuất
-- EGL timestamp theo monotonic System.nanoTime() epoch, bảo toàn khoảng cách sensor. Start recorder trước khi gửi frame; stop barrier và recorder metrics. Không thể xác nhận đồng hồ audio nội bộ. Kiểm tra file kể cả stop lỗi, chỉ chuyển nguồn có cả 2 track và timeline hợp lệ hoặc đúng chữ ký legacy GPU vào export.
-- Legacy recovery giữ nguyên bản gốc, rebase độc lập hai track theo chữ ký lỗi cũ, không bảo đảm lip sync. Không thể cứu MP4 thiếu sample hoặc hoàn tác hiệu ứng cũ. Bản 0.0.3.2 stop failed có thể không phục hồi được.
-- Auto Beauty bắt đầu 1920x1440, không hạ vì lỗi stop/timeline hoặc clip ngắn; chỉ hạ sau 2 phiên hợp lệ >=10s không đạt ngưỡng. EIS tắt trong Beauty. Không auto upshift.
-
-## Nghiệm thu
-Quay gốc 15s trước/sau; Beauty 15–30s trước/sau có nói và vỗ tay, xác minh hai tỷ lệ, thời lượng, khẩu hình, chi tiết da. Sau khi đạt thử 5 phút. Gửi Cài đặt → Chẩn đoán kỹ thuật → Sao chép báo cáo lần quay gần nhất (nếu cần cả JSON đầy đủ). Nếu vẫn stop failed gửi báo cáo mới; cân nhắc chuyển GPU sang MediaCodec/AudioRecord/MediaMuxer thay vì tiếp tục đoán clock.
-
-QA host xem QA.md; chưa chạy Android build, lint, APK, runtime hoặc recovery trên thiết bị.
+## Device acceptance
+Enable airplane mode, open camera before and after toggling Beauty. Wait for AI status, test both cameras with a clear face in good light. Test 0 and 100 individually, then Vlog preset, compare original, request preview sample, then record 15–30 seconds with speech/clap. Confirm both outputs correct orientation, visible natural effect, audio, timestamps, actual FPS and no face/no effect. Repeat for 5 minutes if short tests pass. Report JSON and visual feedback. If AI slow, measure readback/inference and FPS before adding features. If failure, turn Beauty off and preserve original recordings. See QA.md.

@@ -1,8 +1,8 @@
 {
-  "version": "0.0.3.3",
-  "version_code": 8,
-  "baseline": "0.0.3.2",
-  "baseline_sha256": "24f18eebcc40870fdf3e79dce04a7f358e2a52aa646ff6ac809b06ec364e8c4b",
+  "version": "0.0.3.4",
+  "version_code": 9,
+  "baseline": "0.0.3.3",
+  "baseline_sha256": "c42c0242f17edf8d240312dbed380dfcfce4b844bfd6bad92c487303b2fb3831",
   "stable_runtime": "0.0.2.2",
   "host_assertions": {
     "VideoPolicy": 15,
@@ -10,17 +10,19 @@
     "OrientationAuthority": 259,
     "BeautyPolicy": 469,
     "RecordingTimestampAuthority": 9020,
-    "total": 10100
+    "FaceGeometry": 7231,
+    "total": 17331
   },
-  "java_syntax_files": 21,
+  "java_syntax_files": 24,
   "xml_files": 13,
   "yaml_parse": "pass",
   "gles_programs_linked": 3,
   "synthetic_2d_sampler_skin_patches": 4,
+  "synthetic_eye_protection": 1,
   "android_build": "not_run",
   "android_lint": "not_run",
+  "mlkit_inference": "not_run",
   "device_runtime": "not_run",
-  "mp4_recovery": "not_run",
   "modified": [
     ".github/workflows/build.yml",
     "PROJECT_STATE.md",
@@ -29,29 +31,30 @@
     "README.md",
     "app/build.gradle",
     "app/src/main/java/com/dualvlog/diagnostics/BeautyGl.java",
-    "app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java",
     "app/src/main/java/com/dualvlog/diagnostics/BeautySheet.java",
     "app/src/main/java/com/dualvlog/diagnostics/DualPreview.java",
-    "app/src/main/java/com/dualvlog/diagnostics/MainActivity.java",
-    "app/src/main/java/com/dualvlog/diagnostics/Recorder.java",
-    "app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java",
-    "tests/BeautyPolicyTest.java",
-    "tests/RecordingTimestampAuthorityTest.java"
+    "app/src/main/java/com/dualvlog/diagnostics/MainActivity.java"
   ],
   "added": [
-    "app/src/main/java/com/dualvlog/diagnostics/BeautySample.java"
+    "app/src/main/java/com/dualvlog/diagnostics/FaceGeometry.java",
+    "app/src/main/java/com/dualvlog/diagnostics/OfflineFaceAnalyzer.java",
+    "tests/FaceGeometryTest.java"
   ],
   "removed": [],
   "unchanged": [
     ".gitignore",
     "app/src/main/AndroidManifest.xml",
     "app/src/main/java/com/dualvlog/diagnostics/BeautyEncoderSurface.java",
+    "app/src/main/java/com/dualvlog/diagnostics/BeautyPolicy.java",
+    "app/src/main/java/com/dualvlog/diagnostics/BeautySample.java",
     "app/src/main/java/com/dualvlog/diagnostics/CameraControls.java",
     "app/src/main/java/com/dualvlog/diagnostics/GuideView.java",
     "app/src/main/java/com/dualvlog/diagnostics/MediaFiles.java",
     "app/src/main/java/com/dualvlog/diagnostics/OrientationAuthority.java",
     "app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java",
     "app/src/main/java/com/dualvlog/diagnostics/Probe.java",
+    "app/src/main/java/com/dualvlog/diagnostics/Recorder.java",
+    "app/src/main/java/com/dualvlog/diagnostics/RecordingTimestampAuthority.java",
     "app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java",
     "app/src/main/res/drawable/dv_beauty.xml",
     "app/src/main/res/drawable/dv_cancel.xml",
@@ -68,8 +71,10 @@
     "build.gradle",
     "gradle.properties",
     "settings.gradle",
+    "tests/BeautyPolicyTest.java",
     "tests/OrientationAuthorityTest.java",
     "tests/PreviewLayoutTest.java",
+    "tests/RecordingTimestampAuthorityTest.java",
     "tests/VideoPolicyTest.java"
   ]
 }
