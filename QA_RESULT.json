@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "release_status": "source_candidate_not_built",
+  "checks": {
+    "java_parser": "PASS: 3 files parsed, not semantic typecheck",
+    "xml_parser": "PASS",
+    "workflow": "YAML syntax parsed (not workflow execution)",
+    "android_compile": "NOT_RUN",
+    "android_lint": "NOT_RUN",
+    "apk_build": "NOT_RUN",
+    "device_runtime": "NOT_RUN",
+    "reason": "Android SDK and Gradle missing; dependency download DNS failed"
+  },
+  "decisions": {
+    "language": "Java 17 for diagnostics",
+    "capture": "Camera2 + MediaRecorder single surface, no preview",
+    "export": "Media3 Transformer 1.5.1, sequential",
+    "capture_encoder_name": "unknown",
+    "export_encoder_name": "reported by Transformer at runtime"
+  }
+}
