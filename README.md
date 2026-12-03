@@ -1,24 +1,27 @@
-# DualVlog Camera 0.0.2.2 RC1 — Redmi Note 14 Edition
+# DualVlog Camera 0.0.3 — Redmi Note 14 Edition
 
-Unified Camera Orientation Authority, GPU Texture Transform Correction, Dual Preview & Export Visual Parity, Premium Minimal Icon Workspace, Adaptive Control Hierarchy — Performance First RC1
+Unified Real-time GPU Face Beauty Engine, Natural Skin Enhancement, Shared Preview & Recording Effect Authority, Adaptive Performance & Premium Minimal Beauty Workspace — RC1
 
-Source candidate, not an APK. Android 14 / MT6789 / portrait-locked app. Baseline 0.0.2.1 RC1; 0.0.2 capture/export was accepted by user. 0.0.2.1 device screenshot showed a sideways rear preview.
+**Status:** source candidate, not an APK. Baseline 0.0.2.2 RC1 was reported working by the user; this release is not yet accepted on Android. Target Xiaomi 24117RN76O / MT6789 / Android 14 / Mali-G57 MC2.
 
-## Changes
-- Direct Camera2 SurfaceTexture supplies a native transform. Classify axis swap before applying residual sensor quarter-turn, preserve texture crop/translation and GL flip. Front reflection correction uses determinant sign to target the existing non-mirrored recorded output. This is a target-device heuristic for 90/270-degree sensors, not universal HAL orientation calibration. A runtime check with readable text is mandatory.
-- Center-crop using upright aspect ratio shared by both GL viewports; same crop policy as existing Media3 Presentation. No recorder, A/V normalization or encoder change. EIS and driver-specific field-of-view differences may remain.
-- Replace seven large text/record controls with shared native ImageButton/vector resources, 48–52dp auxiliary targets, 76dp record control. Selected layout uses mint, record red. Long-press tooltips and accessibility descriptions. No placeholder beauty/flash buttons.
-- Compact header, single quality label, compact status, thinner guides. Existing gallery and diagnostics retained; latest report includes actual observed matrix, residual rotation, mirror decision. No extra camera, bitmap readback, dependencies, or network permissions.
+## Cách dùng bản thử nghiệm
+- Mở camera, biểu tượng lấp lánh ở hàng điều khiển bố cục mở bảng Làm đẹp. Mặc định lần đầu tắt để bảo vệ đường quay gốc. Chọn Tự nhiên, Vlog, Ngoài trời, Studio hoặc Gốc. Ba thanh trượt mịn da, sáng da, cân bằng màu da. Cấu hình được nhớ. Không có các nút làm đẹp chưa triển khai.
+- Xem trước trực tiếp; khi bật làm đẹp, nguồn camera được lấy vào một texture và xử lý một pass GPU vào framebuffer RGBA đứng đúng chiều. Khung chính/phụ đọc cùng texture. Khi ghi, texture đó được vẽ sang EGL window surface của MediaRecorder, xoay ngược để giữ rotation hint hiện tại. Hai video được cắt từ master đã xử lý, không chạy lại beauty. Khi tắt dùng đường ghi trực tiếp camera → MediaRecorder như trước.
+- Cài đặt làm đẹp khóa trong mỗi lần quay; đổi bố cục/ẩn ô phụ vẫn sử dụng như trước. Có điều chỉnh mức lấy mẫu shader từ 4 láng giềng xuống 2 nếu FPS GPU dưới ngưỡng. Hồ sơ Auto ghi riêng theo camera/chống rung/beauty, chỉ đổi độ phân giải ở lần quay tiếp theo. Không tạo FPS giả.
+- Camera2 face detection chọn mặt lớn nhất, cập nhật vùng mặt khoảng 10 lần/giây. Nếu HAL không công bố detector, camera trước dùng mặt nạ da vùng giữa; camera sau không áp dụng khi không có detector. Không có mạng AI, landmark, làm trắng răng, thon mặt, xóa quầng thâm độc lập hoặc đảm bảo xóa mụn. Mặt nạ sắc da là heuristic, có thể nhận nhầm vùng màu da, cần kiểm thử nhiều ánh sáng.
+- Chống rung điện tử và tăng sáng ở bước xuất chỉ dùng đường quay gốc trong RC1. Đây là giới hạn có chủ ý để tránh sai vùng mặt/crop và hiệu ứng kép. Chất lượng Full HD/HD dự phòng, A/V normalization, gallery và chẩn đoán giữ nguyên nền tảng.
+- Nếu GPU không hỗ trợ ghi hoặc xảy ra lỗi, thông báo lỗi; tắt làm đẹp để thử đường quay gốc. Không ngầm ghi video gốc khi người dùng yêu cầu làm đẹp. Nếu có tệp nguồn chưa hoàn thành, không xóa tệp có dữ liệu; phiên lỗi GPU không tự động xuất. Thiết bị cần kiểm tra EGL recordable config, timestamps, phương hướng và FPS thực tế.
 
-## GitHub build
-1. Extract this ZIP. Upload the contents (not enclosing folder) to the existing main branch, especially app, tests and root documentation/configuration. Update `.github/workflows/build.yml` with the included file. Both uploads trigger builds; final successful run must contain all changes. No need for a new repository.
-2. Actions → Build diagnostic APK → most recent run for final commit. Workflow runs host tests, assembleDebug and lintDebug, then publishes artifact `DualVlog-0.0.2.2-debug`.
-3. Extract downloaded artifact ZIP, install `app-debug.apk`. Same application ID, versionCode 4. Debug signing key may differ between GitHub runners; do not uninstall old app until you have saved necessary data. APK update signing not solved in this release.
+## Biên dịch (GitHub Actions)
+1. Giải nén ZIP, tải các tệp/thư mục trong `DualVlog-0.0.3` vào gốc repository hiện tại, gồm `app`, `tests` và các tệp cấu hình, README/QA.
+2. Cập nhật `.github/workflows/build.yml` theo tệp trong ZIP; không tải ZIP nguyên vào repository. Đảm bảo workflow đã cập nhật và commit cuối chứa tất cả tệp.
+3. Actions → Build diagnostic APK; push tự kích hoạt build. Khi thành công tải artifact `DualVlog-0.0.3-debug` rồi giải nén `app-debug.apk`. Workflow chạy bốn host tests, assembleDebug và lintDebug. Chưa chạy Android build trong môi trường soạn thảo.
+4. Nếu Android không cho cập nhật do khóa debug khác nhau, sao lưu dữ liệu trước khi gỡ bản cũ. Khóa ký cố định chưa triển khai. Gỡ app có thể mất video riêng. Không đưa khóa ký lên repository công khai.
 
-## Runtime acceptance
-- Hold phone upright, EIS off, Auto; test back then front with a sheet containing TOP / LEFT / RIGHT and asymmetric markings. Check upright text and no mirror in 9:16, 16:9, PiP and guides. Then record and compare output with preview framing. Check 9:16 and 16:9 actual resolutions, no stretch or overlay, audio sync, playback.
-- Switch main/mini and hide/show while recording; ensure recording doesn't restart. Compare FPS and thermal state with 0.0.2 in similar light/profile; 15–30s first, then 5min only after passing.
-- Settings → Chẩn đoán kỹ thuật → Sao chép báo cáo lần quay gần nhất. Report includes `preview_transform_at_stop` and `preview_transform_now`; no frame image is sent. If issue persists, send screenshot plus latest JSON from each camera.
-- No fallback to TextureView included; if GPU/visual acceptance fails, return to accepted 0.0.2 (backup data first) and use reports for next hotfix.
-
-No beauty processing, camera change mid-recording, or new audio processing in this release. No Android build/lint/device test performed locally; GitHub repo not changed.
+## Nghiệm thu trên Redmi Note 14
+- Bắt đầu chế độ Gốc: thử camera trước/sau, hai tỷ lệ, chữ có hướng đúng, âm thanh, FPS; so sánh bản 0.0.2.2.
+- Bật Tự nhiên, Auto, quay 15–30 giây dưới ánh sáng tốt. Kiểm tra xem trước, video nguồn, cả hai tệp xuất đều có hiệu ứng. Đọc chữ và vỗ tay để kiểm tra chiều, gương, khẩu hình. Thử mức mịn/sáng cao để xác minh có sự khác biệt rõ, sau đó về Tự nhiên.
+- Chuyển khung chính/phụ và ẩn hiện ô phụ trong lúc ghi; không ngắt ghi. Kiểm tra video xuất không có đường viền/icon.
+- Kiểm tra khi không có mặt, mặt lệch, ánh sáng yếu; không kỳ vọng chỉnh mắt, răng hay biến dạng mặt. Nếu mặt nạ vùng giữa nhận nhầm, tắt Beauty.
+- Quay 5 phút chỉ sau khi các bài ngắn đạt; mục tiêu >=29 FPS, nguồn và hai đầu ra có âm thanh, A/V edges theo chính sách cũ, nhiệt không severe. Nếu thấp, Auto hạ nguồn lần sau. Không tuyên bố đã đạt các ngưỡng khi chưa có report.
+- Settings → Chẩn đoán kỹ thuật → Sao chép báo cáo lần quay gần nhất. Gửi 1 báo cáo quay gốc và 1 báo cáo Beauty. Các trường GPU frame counts là frame được xử lý/gửi vào surface, không phải số sample MP4 đã xác minh; đọc `media.tracks` để xác minh actual FPS.
