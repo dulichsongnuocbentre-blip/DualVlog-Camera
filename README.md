@@ -1,42 +1,40 @@
-# DualVlog Camera 0.0.1 — Redmi Note 14 Edition
-**Native Camera Diagnostics, Dual Format Stream Benchmark & Hardware Encoder Authority RC1**
+# DualVlog Camera 0.0.2 — Redmi Note 14 Edition
 
-**Trạng thái: source candidate — chưa build APK, chưa chạy trên điện thoại.**
+**Native Live Camera Preview, Adaptive 30FPS Capture, Dual Aspect Ratio Precision, Audio Synchronization, Automatic Export & Media Gallery RC1**
 
-## Mục đích
-Đo khả năng thực tế trên Redmi Note 14 4G (24117RN76O, MT6789, Mali-G57 MC2, Android 14). Ảnh Camera2 Probe công bố LEVEL_3 cho camera 0/1, nguồn trước 2592×1944, 2560×1920, 1944×1944, 1920×1440 và target [30,30]. Các thông số này chưa chứng minh kết hợp ghi hình 30 FPS hoặc encoder tương thích.
+Trạng thái: source candidate; chưa build Android/Lint/APK trong môi trường tạo gói, chưa chạy trên điện thoại. Không phải bản production.
 
-## Phạm vi mã nguồn
-- Quét Camera2: kích thước MediaRecorder và SurfaceTexture, min frame duration, FPS ranges, AF, AE/AWB lock, EIS, sensor orientation, capabilities.
-- Quét encoder H.264/H.265: hardware/software/vendor, surface input, size/rate, alignment. Đọc GPU bằng EGL context ES2 (không phải phiên bản ES tối đa).
-- Ghi thử H.264/AAC bằng Camera2 + MediaRecorder, một surface duy nhất, không live preview, 15/30/300 giây. Chọn camera, kích thước và EIS. Giữ điện thoại dọc.
-- Đo frame callback camera, FPS từ PTS trong MP4, khoảng trống >50ms, ước tính frame thiếu, track audio/video và độ lệch PTS, thermal status và nhiệt độ pin. Nhiệt độ pin không phải nhiệt độ SoC.
-- Xuất tuần tự từ video nguồn gần nhất: 1080×1920 + 1920×1080, center crop Media3, không viền, không kéo giãn; có tùy chọn thử tăng sáng 0.08 khi xuất. Ghi tên encoder xuất thực tế và phân loại theo MediaCodecList, thời gian xuất; không ép hardware-only ở RC1. MediaRecorder không cho đọc tên instance encoder thật nên trường capture_encoder_name là null, không suy diễn.
-- Xác nhận kích thước hiển thị và hai track có mẫu trước khi đưa vào Movies/DualVlog; dùng MediaStore IS_PENDING. Kiểm tra PTS không thay thế kiểm tra đồng bộ nghe/nhìn.
-- Báo cáo JSON lưu cục bộ, sao chép hoặc lưu tệp qua Android document picker. Không quyền Internet; không tài khoản, không quảng cáo, không watermark. Video thử chỉ lưu cục bộ.
-- Dừng ghi khi thermal status >= SEVERE; đóng app/chuyển nền sẽ yêu cầu dừng ghi hoặc hủy Transformer. Không bảo đảm phục hồi MP4 nếu OS giết tiến trình. Video nguồn hợp lệ đã đóng được giữ. Tệp nguồn/tệp thử không tự xóa trong bản chẩn đoán; xóa dữ liệu ứng dụng sẽ xóa dữ liệu riêng tư. Không xóa dữ liệu trước khi gửi báo cáo.
+## Baseline và bằng chứng
+- ZIP 0.0.1 RC1: SHA-256 `b96af74961b43b387299f41c58ca3566568ff321eaedf1c0c34edfef5d2e1e2b`.
+- Redmi Note 14 4G, 24117RN76O, MT6789, Android 14/API 34, RAM 6 GB. Giữ applicationId `com.dualvlog.diagnostics`, Java 17, Media3 1.5.1, AGP 8.7.3, Gradle 8.9, compileSdk 35, min/targetSdk 34. versionCode 2/versionName 0.0.2.
+- Báo cáo thực tế 0.0.1: camera sau 2560x1920 + EIS, 18.81 FPS trong track, 216 sample, 128 khung thiếu ước tính; A/V start -507300 us, last +1566800 us; encoder xuất `c2.mtk.avc.encoder` hardware; 1920x1088 rotation 90 bị từ chối, không có kết quả 16:9. Không kết luận nguyên nhân FPS chỉ do phần cứng hay EIS.
 
-## Build (người có máy tính hoặc GitHub Actions)
-Cần Android Studio hỗ trợ Android Gradle Plugin 8.7.3, Gradle 8.9, JDK 17, Android SDK Platform 35 và Build Tools 35.0.0, Internet để tải dependency. Media3 1.5.1 được ghim phiên bản. Mã Java 17 thay Kotlin nhằm giảm plugin và phụ thuộc ở bản chẩn đoán; đây không phải lựa chọn ngôn ngữ bắt buộc cho bản sản phẩm.
-1. Giải nén, mở thư mục `DualVlog-0.0.1` trong Android Studio. Chọn Gradle JDK 17 và Gradle 8.9 (local distribution nếu cần). Dự án không kèm Gradle wrapper binary.
-2. Sync Gradle; chọn Build > Build APK(s) hoặc chạy `gradle :app:assembleDebug :app:lintDebug` với Gradle 8.9.
-3. APK dự kiến: `app/build/outputs/apk/debug/app-debug.apk`. Chỉ dùng sau khi build thành công, kiểm tra lint và ký debug tự động. Không dùng debug key làm khóa phát hành.
-4. Cách khác: tạo repo GitHub riêng, đưa toàn bộ nội dung thư mục lên root (bao gồm `.github`), bật Actions, chạy `Build diagnostic APK`; workflow build + lint và tải artifact nếu thành công. Không cần upload ảnh hay báo cáo cá nhân vào repo. Workflow chưa được thực thi ở môi trường tạo gói.
-5. Cài APK do chính bạn/người phát triển build; Android có thể yêu cầu cho phép cài từ nguồn cụ thể. Không cần root/ADB. Tắt lại quyền cài từ nguồn đó sau khi xong.
+## Cách cập nhật GitHub Actions (không CLI)
+1. Giữ bản sao báo cáo, các video và ZIP cũ. Trên GitHub mở repository DualVlog-Camera, nhánh main, Code > Add file > Upload files. Giải nén ZIP này và kéo **thư mục app, tests** cùng các file `README.md`, `QA.md`, `QA_RESULT.json`, `PROJECT_STATE.md`, `build.gradle`, `gradle.properties`, `settings.gradle` từ bên trong DualVlog-0.0.2 vào gốc repo. Không tạo thư mục lồng DualVlog-0.0.2. Không tải nguyên ZIP.
+2. Mở `.github/workflows/build.yml` trên nhánh main, dùng nút Edit thay toàn bộ bằng file tương ứng trong ZIP. Workflow đã giữ setup-android v4.0.3 + platform-tools và Ubuntu 24.04, bổ sung host tests và tên artifact 0.0.2. Nếu tải file workflow cùng đợt được thì không cần làm lại. Chỉ chạy sau khi cả app và tests có trên main.
+3. Commit vào main. Actions tự chạy vì push. Mở lần chạy mới nhất, kiểm tra host policy tests, assembleDebug, lintDebug và upload artifact.
+4. Khi xanh, Artifacts > DualVlog-0.0.2-debug > tải ZIP > giải nén app-debug.apk. Nếu lỗi build thì xem job build, gửi log hoặc link run. Không đổi Gradle tùy ý.
+5. Cài APK trên điện thoại. Debug keystore mặc định trên các runner có thể khác nhau; nếu Android báo chữ ký khác, **không gỡ 0.0.1 trước khi sao lưu báo cáo và video cần giữ**. Video nguồn trong thư mục riêng có thể mất khi gỡ; bản 0.0.1 chưa có nút xuất riêng nguồn. Nếu nguồn cũ cần giữ, tạm dừng và ưu tiên phương án cứu dữ liệu/giữ chữ ký; không hứa truy cập được file riêng từ Android thông thường. Video MediaStore công khai có thể còn. Chưa triển khai signing key cố định; không lưu key cá nhân vào repo public.
 
-## Kiểm thử trên điện thoại
-- Mở app, bấm Quét camera và encoder. Chọn camera trước, 2560×1920, 15 giây, EIS tắt. Hướng máy vào cảnh có chuyển động nhẹ, nói vài câu. Ghi, chờ hoàn tất.
-- Nếu thành công, xuất 2 video. Kiểm tra album Movies/DualVlog, chiều hình, tiếng nói, bố cục. Kiểm tra hình camera trước có bị ngược/xoay không; RC1 không có tùy chọn gương.
-- Lặp với 1944×1944, 2592×1944, 1920×1440. Nếu lỗi setup hoặc encode, lưu report và thử nguồn nhỏ hơn; đừng coi lỗi là không hỗ trợ vĩnh viễn trước khi kiểm tra pipeline khác.
-- Camera sau: 2560×1920 nếu có, 15 giây, quay món ăn; thử EIS tắt/bật riêng. Chọn GPU tăng sáng để benchmark lúc xuất.
-- Chỉ khi thử ngắn đạt mới thử 5 phút. Dừng nếu máy nóng bất thường. Lưu JSON và gửi lại để đánh giá.
+## Sử dụng và thử nghiệm
+- Cấp quyền Camera và Micro. Mặc định camera trước, điện thoại giữ dọc. Có preview TextureView, khung xanh lá 9:16, xanh dương 16:9; chọn camera trước/sau trước khi quay.
+- Cài đặt: Auto mặc định 1920x1440 nếu camera công bố và có preview cùng tỷ lệ, EIS mặc định tắt. Có chọn nguồn thủ công để benchmark 1944x1944, 2560x1920, 2592x1944 nếu công bố; không phải mọi kích thước đều có trên camera sau. Camera2 + MediaRecorder giữ nguyên engine; preview là stream cùng tỷ lệ thấp hơn. FOV/stabilization/mirror thực tế cần xác nhận; khung hướng dẫn chưa cam kết pixel-perfect giữa preview và file.
+- Bấm Quay, chờ REC, quay 15–30 giây ở nơi đủ sáng, nói và vỗ tay một lần. Bấm Dừng. Nếu bật tự xuất (mặc định), xử lý và lưu hai video độc lập; giữ màn hình/app mở. Có Hủy xuất. Tắt tự xuất nếu muốn kiểm tra nguồn trước.
+- Auto ghi nhận FPS thật từ sample và khung thiếu ước tính. Với clip từ 3 giây, nếu không đạt 29 FPS/<=1% missing, chọn cấu hình thấp hơn ở lần quay Auto tiếp theo (riêng từng camera/EIS); không chèn frame giả, không hứa 30 FPS trong lần quay hiện tại. Có thể thử lại với nguồn vuông trên camera trước. Không cam kết Full HD gốc nếu nguồn nhỏ; có thể upscale.
+- Stop MediaRecorder trước khi dừng lặp camera, ghi và kiểm tra A/V PTS. Nếu lệch mép >50ms, remux vùng thời gian giao nhau, bắt đầu tại keyframe, giữ timestamp tương đối, không kéo giãn audio. Có thể mất vài giây đầu/cuối. Không sửa được drift hay chứng minh lip-sync bằng PTS. Nếu remux không an toàn, dừng xuất và giữ nguồn. Kết quả có lệch mép >50ms vẫn có thể được lưu nếu đúng kích thước/track và được gắn nhãn kiểm tra A/V (không phải pass sync).
+- Xuất Media3 H264/AAC tuần tự. Tắt fallback kích thước ngầm; xác minh crop metadata nếu có và rotation; 1088 hiển thị thực không được coi là 1080. Nếu Full HD thất bại, thử HD đúng tỷ lệ 720x1280 / 1280x720, nhãn đúng kích thước, không gọi HD là Full HD. Không đảm bảo hai file cùng chất lượng hoặc FHD trước test. File hợp lệ được lưu từng cái trong Movies/DualVlog. Lỗi một tỷ lệ không ngăn tỷ lệ kia. Thư viện trong app hiện danh sách lần xuất gần nhất, nguồn gần nhất; thư viện hệ thống vẫn giữ các file đã công bố. Tệp riêng lỗi giữ để chẩn đoán; tệp xuất tạm hợp lệ xóa sau khi publish. Nguồn gốc không xóa tự động. Khi thoát nền, dừng ghi/hủy export; không có background service. Nếu worker đã publish trước khi hủy, file có thể vẫn xuất hiện trong gallery hệ thống.
+- Video > xem lại, chia sẻ, xuất lại nguồn gần nhất. Cài đặt > Sao chép báo cáo ngắn (7 sự kiện gần nhất, không đính danh sách thiết bị), hoặc Lưu báo cáo JSON đầy đủ (20 sự kiện gần nhất và snapshot thiết bị nếu quét). Có thể gửi báo cáo ngắn cho ChatGPT; không gửi video riêng tư nếu không cần.
 
-## Chưa triển khai
-Live preview kép, Face Beauty, Food Beauty hoàn chỉnh, filter LUT, chuyển camera đang ghi, smart framing, live GPU capture benchmark, actual named capture encoder, 60 FPS/4K, UI sản phẩm. 1080p output có thể nội suy từ nguồn thấp. Chống rung có thể làm giảm vùng nhìn thực tế. Không đảm bảo đạt 30 FPS trước thử nghiệm.
+## Thứ tự kiểm thử thiết bị
+1. Camera trước, Auto, EIS OFF, quay 15–30 giây, tự xuất. Kiểm tra đủ 2 file, hình đúng chiều, vùng mặt không cắt, tiếng vỗ tay khớp hình. Gửi báo cáo ngắn.
+2. Camera sau, Auto, EIS OFF. Quay món ăn, thử lấy nét, kiểm tra 2 file.
+3. Camera trước 1944x1944 nếu chọn được, EIS OFF. So sánh FPS và chất lượng. Thử 2560x1920 sau nếu phù hợp. Không dùng số FPS API như kết quả thực tế.
+4. Nếu đã đạt clip ngắn, quay 5 phút, xem nhiệt và độ mượt. So sánh EIS ON/OFF ở đúng cùng size và ánh sáng; kiểm tra khung hướng dẫn.
+5. Thử hủy export, tắt/bật ứng dụng, xuất lại, đổi camera giữa các lần quay, file gallery tồn tại. Đổi camera trong một clip, pause/resume, smart framing, Beauty/food chưa triển khai.
 
-## Tài liệu kỹ thuật
-- https://developer.android.com/reference/android/hardware/camera2/params/StreamConfigurationMap
-- https://developer.android.com/media/media3/transformer/getting-started
-- https://developer.android.com/reference/androidx/media3/effect/Presentation
-- https://developer.android.com/reference/androidx/media3/transformer/ExportResult
-- https://developer.android.com/build/releases/past-releases/agp-8-7-0-release-notes
+## Mục tiêu nghiệm thu (chưa xác nhận)
+- Quay >29 FPS, khung thiếu <=1%; A/V edges <=50ms và kiểm tra lip-sync thực; 2 video exact 9:16/16:9, ưu tiên FHD; HD fallback được báo rõ.
+- Không mất nguồn, lưu độc lập, không quá nhiệt SEVERE, 5 phút ổn định, kiểm tra MediaStore/preview. Offline, không INTERNET, không ads/watermark; không thu hình/âm thanh ngoài thao tác sử dụng camera (preview chỉ hình, mic bắt đầu khi bấm quay).
+
+## Host QA
+`javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java tests/VideoPolicyTest.java` rồi `java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.VideoPolicyTest` (GitHub Actions tự chạy). Xem QA.md. Không thay thế Android build/runtime.
