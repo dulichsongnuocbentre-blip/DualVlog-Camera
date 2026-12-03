@@ -28,12 +28,13 @@ jobs:
       - name: Host policy tests
         run: |
           mkdir -p /tmp/dv-policy-test
-          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java tests/VideoPolicyTest.java
+          javac -d /tmp/dv-policy-test app/src/main/java/com/dualvlog/diagnostics/VideoPolicy.java app/src/main/java/com/dualvlog/diagnostics/PreviewLayout.java tests/VideoPolicyTest.java tests/PreviewLayoutTest.java
           java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.VideoPolicyTest
+          java -cp /tmp/dv-policy-test com.dualvlog.diagnostics.PreviewLayoutTest
 
       - run: gradle --no-daemon :app:assembleDebug :app:lintDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DualVlog-0.0.2-debug
+          name: DualVlog-0.0.2.1-debug
           path: app/build/outputs/apk/debug/app-debug.apk
